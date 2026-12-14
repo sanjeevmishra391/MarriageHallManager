@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hall">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F4F5F7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Hall Manager</title>
+<style>
+:root{--bg:#F4F5F7;--ink:#14181F;--mut:#5B6472;--acc:#2F4BD8;--accd:#1E34A8;--line:#E3E6EB;--due:#9A4A06}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 104px);display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em}
+h2{margin:6px 0 -4px;font-size:17px;font-weight:600}
+a{color:var(--acc);text-decoration:none}
+.mut{color:var(--mut);font-size:13px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.col{display:flex;flex-direction:column;gap:3px;min-width:0}
+.card{background:#fff;border-radius:16px;padding:0 16px}
+.card.pad{padding:16px}
+.dark{background:var(--ink);color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.dark .lbl{font-size:12px;color:#B9C0CC}
+.big{font-size:32px;font-weight:700;letter-spacing:-.02em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.val{font-size:16px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:8px 0;border-bottom:1px solid #ECEEF2}
+.row:last-child{border-bottom:0}
+.t{font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.amt{font-size:15px;font-weight:600;white-space:nowrap}
+.btn{height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:600 16px inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:0 18px}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn.danger{background:#fff;color:#A32014;border:1px solid #E3B4AE}
+.btn.sm{height:46px;border-radius:12px;font-size:15px}
+.icon{width:44px;height:44px;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:12px;flex:none}
+.icon.mut{color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--line);border-radius:12px;padding:3px}
+.seg a,.seg button{height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:600 14px inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.seg .on{background:#fff;color:var(--ink)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--mut)}
+input[type=text],input[type=tel],input[type=number],input[type=date],input[type=search],select{height:46px;width:100%;border:1px solid #D5D9E0;border-radius:12px;padding:0 14px;font:400 16px inherit;font-family:inherit;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+input.num{width:104px;height:42px;text-align:right;font-weight:600;padding:0 10px}
+input.qty{width:68px;height:44px;text-align:center;font-weight:700;font-size:18px;padding:0 4px}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--acc);flex:none}
+.chk{flex:1;min-height:44px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;cursor:pointer;min-width:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills label{cursor:pointer}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{height:44px;padding:0 16px;border-radius:999px;border:1px solid #D5D9E0;background:#fff;color:var(--ink);font-size:14px;font-weight:600;display:flex;align-items:center}
+.pills input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pills input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.chip{height:44px;padding:0 12px 0 16px;border:1px solid #D5D9E0;border-radius:999px;background:#fff;color:var(--ink);font:500 14px inherit;font-family:inherit;display:flex;align-items:center;gap:8px;cursor:pointer}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.tag.due{color:var(--due);background:#FFF1DE}
+.tag.ok,.tag.type{color:var(--accd);background:#E9ECFB}
+.bar{height:8px;border-radius:4px;background:#FFE2BD;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.ev{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+.datebox{width:48px;height:52px;border-radius:12px;background:#E9ECFB;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.datebox b{font-size:20px;line-height:1.1}
+.datebox small{font-size:11px;font-weight:600;color:var(--acc);text-transform:uppercase}
+.step{width:44px;height:44px;border:1px solid #D5D9E0;border-radius:12px;background:#fff;color:var(--ink);font-size:22px;font-weight:500;cursor:pointer;flex:none}
+.empty{text-align:center;color:var(--mut);font-size:15px;padding:28px 12px}
+#tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+#tabs a{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:var(--mut)}
+#tabs a.on{color:var(--acc);font-weight:600}
+dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,420px);color:var(--ink)}
+dialog::backdrop{background:rgba(20,24,31,.45)}
+dialog form{display:flex;flex-direction:column;gap:14px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13px}
+.legend div{display:flex;align-items:center;gap:6px;min-width:0}
+.legend i{width:8px;height:8px;border-radius:2px;flex:none}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="tabs" aria-label="Main">
+<a href="#/home" data-tab="home"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="#/bookings" data-tab="bookings"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Bookings</a>
+<a href="#/finances" data-tab="finances"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Finances</a>
+</nav>
+<dialog id="dlg"></dialog>
+<script>
+'use strict';
+const KEY = 'hallmanager.v1';
+const TYPES = ['Marriage', 'Engagement', 'Reception', 'Birthday', 'Other'];
+const MODES = ['Cash', 'UPI', 'Bank'];
+const KINDS = { units: 'Units', yesno: 'Yes / No', litres: 'Litres' };
+const app = document.getElementById('app');
+const dlg = document.getElementById('dlg');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+function defaults() {
+  return { v: 1, hallName: '', lastBackup: '',
+    offered: [{ id: 'ac', name: 'AC', kind: 'units' }, { id: 'mat', name: 'Mattresses', kind: 'units' }, { id: 'flo', name: 'Florist', kind: 'yesno' }, { id: 'dsl', name: 'Generator diesel', kind: 'litres', rate: 0 }],
+    costs: [{ id: 'wai', name: 'Waiters' }, { id: 'cle', name: 'Cleaners' }, { id: 'ele', name: 'Electrician' }, { id: 'flc', name: 'Florist' }, { id: 'sec', name: 'Security guard' }, { id: 'coo', name: 'Cook' }],
+    bookings: [] };
+}
+function valid(d) { return d && Array.isArray(d.bookings) && Array.isArray(d.offered) && Array.isArray(d.costs); }
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (valid(d)) return d; } catch (e) {} return defaults(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { alert('Could not save on this phone. Free up some storage and try again.'); } }
+let db = load();
+let ui = { filter: 'Upcoming', q: '', period: 'This year' };
+
+/* helpers */
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v) => { const n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; };
+const inr = (n) => (n < 0 ? '−₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dt = (iso) => new Date(iso + 'T00:00:00');
+const fmt = (iso, o) => (iso ? dt(iso).toLocaleDateString('en-IN', o || { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : 'No date');
+const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+const find = (id) => db.bookings.find((b) => b.id === id);
+
+/* money */
+const received = (b) => sum(b.payments, (p) => p.amount);
+const due = (b) => b.agreed - received(b);
+const fuelLines = (b) => Object.values(b.facilities).filter((f) => f.kind === 'litres' && num(f.value) * num(f.rate) > 0).map((f) => ({ name: f.name, amount: num(f.value) * num(f.rate), note: num(f.value) + ' L × ' + inr(num(f.rate)) }));
+const tickLines = (b) => Object.values(b.expenses).filter((x) => x.on && num(x.amount) > 0).map((x) => ({ name: x.name, amount: num(x.amount) }));
+const spent = (b) => sum(fuelLines(b), (x) => x.amount) + sum(tickLines(b), (x) => x.amount);
+const profit = (b) => b.agreed - spent(b);
+const dueTag = (b) => (due(b) > 0 ? '<span class="tag due">' + inr(due(b)) + ' due</span>' : '<span class="tag ok">Fully paid</span>');
+
+const IC = {
+  plus: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  back: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  x: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  gear: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
+
+/* views */
+function evCard(b) {
+  const pct = b.agreed > 0 ? Math.min(100, (received(b) / b.agreed) * 100) : 0;
+  return '<a class="ev" href="#/event/' + b.id + '/payments"><div class="between"><div class="t" style="font-weight:600">' + esc(b.name) + '</div><span class="tag type">' + esc(b.type) + '</span></div>' +
+    '<div class="mut">' + fmt(b.date) + '</div><div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="between" style="font-size:13px"><div>' + inr(received(b)) + ' of ' + inr(b.agreed) + '</div>' + dueTag(b) + '</div></a>';
+}
+function viewHome() {
+  const ym = today().slice(0, 7);
+  const m = db.bookings.filter((b) => b.date.slice(0, 7) === ym);
+  const next = db.bookings.filter((b) => b.date >= today()).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
+  const allDue = sum(db.bookings, (b) => Math.max(0, due(b)));
+  return '<div class="between"><div class="col"><div class="mut">' + new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) + '</div><h1>' + esc(db.hallName || 'My hall') + '</h1></div>' +
+    '<a class="icon" href="#/settings" aria-label="Settings">' + IC.gear + '</a></div>' +
+    '<div class="dark"><div class="col"><div class="lbl" style="font-size:13px">Profit on this month’s events</div><div class="big">' + inr(sum(m, profit)) + '</div></div>' +
+    '<div class="grid3"><div class="col"><div class="lbl">Received</div><div class="val">' + inr(sum(m, received)) + '</div></div><div class="col"><div class="lbl">Spent</div><div class="val">' + inr(sum(m, spent)) + '</div></div><div class="col"><div class="lbl">Events</div><div class="val">' + m.length + '</div></div></div></div>' +
+    '<div class="card pad between"><div class="t">Still due from all bookings</div><div class="amt" style="color:var(--due)">' + inr(allDue) + '</div></div>' +
+    '<div class="between"><h2 style="margin:0">Next events</h2><a href="#/bookings" style="font-size:14px;font-weight:500;padding:12px 0">See all</a></div>' +
+    (next.length ? next.map((b) => '<a class="ev" style="flex-direction:row;align-items:center;gap:14px" href="#/event/' + b.id + '/payments"><div class="datebox"><small>' + fmt(b.date, { month: 'short' }) + '</small><b>' + dt(b.date).getDate() + '</b></div><div class="col" style="flex:1"><div class="t" style="font-weight:600">' + esc(b.name) + '</div><div class="mut">' + esc(b.type) + ' · ' + inr(b.agreed) + '</div></div>' + dueTag(b) + '</a>').join('') : '<div class="card empty">No upcoming events yet.</div>') +
+    '<a class="btn" href="#/new">' + IC.plus + 'New booking</a>';
+}
+function bookingList() {
+  const q = ui.q.trim().toLowerCase(), t = today();
+  let list = db.bookings.filter((b) => (ui.filter === 'Upcoming' ? b.date >= t : ui.filter === 'Past' ? b.date < t : due(b) > 0));
+  if (q) list = list.filter((b) => (b.name + ' ' + b.phone).toLowerCase().includes(q));
+  list.sort((a, b) => (ui.filter === 'Past' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
+  return list.length ? list.map(evCard).join('') : '<div class="card empty">Nothing here.</div>';
+}
+function viewBookings() {
+  return '<div class="between"><h1>Bookings</h1><a class="btn sm" style="width:46px;padding:0" href="#/new" aria-label="New booking">' + IC.plus + '</a></div>' +
+    '<input type="search" aria-label="Search bookings" placeholder="Search name or phone" data-in="search" value="' + esc(ui.q) + '">' +
+    '<div class="seg">' + ['Upcoming', 'Past', 'Unpaid'].map((f) => '<button data-act="filter" data-v="' + f + '" class="' + (ui.filter === f ? 'on' : '') + '">' + f + '</button>').join('') + '</div>' +
+    '<div id="blist" style="display:flex;flex-direction:column;gap:10px">' + bookingList() + '</div>';
+}
+function radios(name, list, cur) {
+  return '<div class="pills">' + list.map((v) => '<label><input type="radio" name="' + name + '" value="' + v + '"' + (v === cur ? ' checked' : '') + '><span>' + v + '</span></label>').join('') + '</div>';
+}
+function viewForm(b) {
+  const e = b || { name: '', phone: '', type: TYPES[0], date: '', guests: '', agreed: '', notes: '' };
+  return '<div class="between" style="justify-content:flex-start;gap:4px;margin-left:-10px"><a class="icon" href="' + (b ? '#/event/' + b.id + '/payments' : '#/bookings') + '" aria-label="Back">' + IC.back + '</a><h1 style="font-size:22px">' + (b ? 'Edit booking' : 'New booking') + '</h1></div>' +
+    '<form data-form="booking" data-id="' + (b ? b.id : '') + '" style="display:flex;flex-direction:column;gap:14px">' +
+    '<label class="f">Customer name<input type="text" name="name" required value="' + esc(e.name) + '" placeholder="Who is booking"></label>' +
+    '<label class="f">Phone<input type="tel" name="phone" value="' + esc(e.phone) + '" placeholder="Mobile number"></label>' +
+    '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--mut)">Event type' + radios('type', TYPES, e.type) + '</div>' +
+    '<div class="grid2"><label class="f">Event date<input type="date" name="date" required value="' + esc(e.date) + '"></label><label class="f">Guests (approx.)<input type="number" inputmode="numeric" min="0" name="guests" value="' + esc(e.guests) + '" placeholder="0"></label></div>' +
+    '<div class="grid2"><label class="f">Agreed price (₹)<input type="number" inputmode="decimal" min="0" step="any" name="agreed" required value="' + esc(e.agreed) + '" placeholder="0"></label>' +
+    (b ? '' : '<label class="f">Advance received (₹)<input type="number" inputmode="decimal" min="0" step="any" name="advance" placeholder="0"></label>') + '</div>' +
+    (b ? '' : '<div style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--mut)">Advance paid by' + radios('mode', MODES, MODES[0]) + '</div>') +
+    '<label class="f">Notes<input type="text" name="notes" value="' + esc(e.notes) + '" placeholder="Anything to remember"></label>' +
+    '<button class="btn" type="submit">Save booking</button>' +
+    (b ? '<button class="btn danger" type="button" data-act="delBooking" data-id="' + b.id + '">Delete booking</button>' : '') + '</form>';
+}
+function facRows(b) {
+  const rows = db.offered.map((s) => Object.assign({ id: s.id, name: s.name, kind: s.kind, value: s.kind === 'yesno' ? false : 0, rate: s.rate || 0 }, b.facilities[s.id] ? { value: b.facilities[s.id].value, rate: b.facilities[s.id].rate } : {}));
+  Object.keys(b.facilities).forEach((id) => { const f = b.facilities[id]; if (!db.offered.some((s) => s.id === id) && (f.value === true || num(f.value) > 0)) rows.push(Object.assign({ id }, f)); });
+  return rows;
+}
+function expRows(b) {
+  const rows = db.costs.map((c) => Object.assign({ id: c.id, name: c.name, on: false, amount: '' }, b.expenses[c.id] ? { on: b.expenses[c.id].on, amount: b.expenses[c.id].amount } : {}));
+  Object.keys(b.expenses).forEach((id) => { const x = b.expenses[id]; if (!db.costs.some((c) => c.id === id) && x.on) rows.push(Object.assign({ id }, x)); });
+  return rows;
+}
+function viewEvent(b, tab) {
+  const head = '<div class="between"><div class="between" style="justify-content:flex-start;gap:4px;margin-left:-10px"><a class="icon" href="#/bookings" aria-label="Back to bookings">' + IC.back + '</a><div class="col"><h1 style="font-size:22px">' + esc(b.name) + '</h1><div class="mut">' + esc(b.type) + ' · ' + fmt(b.date) + '</div></div></div><a href="#/edit/' + b.id + '" style="font-size:14px;font-weight:500;padding:12px 0">Edit</a></div>' +
+    '<div class="seg">' + [['payments', 'Payments'], ['facilities', 'Facilities'], ['expenses', 'Expenses']].map((t) => '<a href="#/event/' + b.id + '/' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>';
+  if (tab === 'facilities') {
+    return head + '<h2>What the customer opted for</h2><div class="card">' + (facRows(b).map((r) => {
+      if (r.kind === 'yesno') return '<div class="row"><label class="chk"><input type="checkbox" data-ch="facToggle" data-id="' + r.id + '"' + (r.value ? ' checked' : '') + '>' + esc(r.name) + '</label><span class="mut">' + (r.value ? 'Opted' : 'Not opted') + '</span></div>';
+      const stepper = '<div class="between" style="gap:4px"><button class="step" data-act="step" data-id="' + r.id + '" data-d="-1" aria-label="Less ' + esc(r.name) + '">−</button><input class="qty" type="number" inputmode="decimal" min="0" step="any" aria-label="' + esc(r.name) + (r.kind === 'litres' ? ' litres' : ' units') + '" data-in="fac" data-id="' + r.id + '" value="' + (num(r.value) || '') + '" placeholder="0"><button class="step" data-act="step" data-id="' + r.id + '" data-d="1" aria-label="More ' + esc(r.name) + '">+</button></div>';
+      if (r.kind === 'litres') return '<div class="row" style="flex-wrap:wrap"><div class="col"><div class="t" style="font-weight:600">' + esc(r.name) + '</div><div class="mut">Litres used</div></div>' + stepper +
+        '<div class="between" style="width:100%;padding-bottom:4px"><label class="between mut" style="gap:8px">₹ per litre<input class="num" style="width:84px" type="number" inputmode="decimal" min="0" step="any" data-in="rate" data-id="' + r.id + '" value="' + (num(r.rate) || '') + '" placeholder="0"></label><div class="mut" style="color:var(--ink);font-weight:600" id="fuel-' + r.id + '">' + inr(num(r.value) * num(r.rate)) + ' added to expenses</div></div></div>';
+      return '<div class="row"><div class="col"><div class="t" style="font-weight:600">' + esc(r.name) + '</div><div class="mut">Units</div></div>' + stepper + '</div>';
+    }).join('') || '<div class="empty">No services in your list.</div>') + '</div><a class="btn ghost" href="#/settings">Edit services list</a>';
+  }
+  if (tab === 'expenses') {
+    return head + '<div class="dark" style="flex-direction:row;justify-content:space-between;align-items:flex-end"><div class="col"><div class="lbl" style="font-size:13px">Profit on this event</div><div class="big" style="font-size:28px" id="sum-profit">' + inr(profit(b)) + '</div></div><div class="col" style="text-align:right;padding-bottom:4px"><div class="lbl">Total spent</div><div class="val" id="sum-spent">' + inr(spent(b)) + '</div></div></div>' +
+      '<div class="between" style="margin:-2px 0 -8px"><h2 style="margin:0">Tick what you paid for</h2><a href="#/settings" style="font-size:14px;font-weight:500;padding:12px 0">Edit list</a></div><div class="card">' +
+      expRows(b).map((r) => '<div class="row"><label class="chk"><input type="checkbox" data-ch="expToggle" data-id="' + r.id + '"' + (r.on ? ' checked' : '') + '>' + esc(r.name) + '</label>' + (r.on ? '<div class="between" style="gap:6px;font-weight:600">₹<input class="num" type="number" inputmode="decimal" min="0" step="any" aria-label="' + esc(r.name) + ' amount in rupees" data-in="exp" data-id="' + r.id + '" value="' + esc(r.amount) + '" placeholder="0"></div>' : '') + '</div>').join('') +
+      fuelLines(b).map((f) => '<div class="row"><div class="col"><div class="t">' + esc(f.name) + '</div><div class="mut">' + f.note + ' · from Facilities</div></div><div class="amt">' + inr(f.amount) + '</div></div>').join('') +
+      '</div><div class="mut" style="text-align:center">Saved as you type · untick to remove a cost</div>';
+  }
+  const pct = b.agreed > 0 ? Math.min(100, (received(b) / b.agreed) * 100) : 0;
+  const pays = b.payments.slice().sort((a, c) => c.date.localeCompare(a.date));
+  return head + '<div class="card pad" style="border-radius:20px;display:flex;flex-direction:column;gap:14px"><div class="between" style="align-items:flex-end"><div class="col"><div class="mut">' + (due(b) > 0 ? 'Still due' : due(b) < 0 ? 'Received extra' : 'Fully paid') + '</div><div class="big" style="color:' + (due(b) > 0 ? 'var(--due)' : 'var(--accd)') + '">' + inr(Math.abs(due(b))) + '</div></div><div class="mut" style="padding-bottom:6px">' + Math.round(pct) + '% received</div></div>' +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div><div class="grid2"><div class="col"><div class="mut" style="font-size:12px">Agreed price</div><div class="val">' + inr(b.agreed) + '</div></div><div class="col"><div class="mut" style="font-size:12px">Received so far</div><div class="val" style="color:var(--accd)">' + inr(received(b)) + '</div></div></div></div>' +
+    '<h2>Payments received</h2><div class="card">' + (pays.length ? pays.map((p) => '<div class="row"><div class="col"><div class="t">' + fmt(p.date, { day: 'numeric', month: 'short', year: 'numeric' }) + '</div><div class="mut">' + esc(p.mode) + (p.note ? ' · ' + esc(p.note) : '') + '</div></div><div class="between" style="gap:0"><div class="amt">' + inr(p.amount) + '</div><button class="icon mut" data-act="delPay" data-id="' + p.id + '" aria-label="Delete payment of ' + inr(p.amount) + '">' + IC.x + '</button></div></div>').join('') : '<div class="empty">No payments yet.</div>') + '</div>' +
+    (b.notes ? '<div class="mut">Notes: ' + esc(b.notes) + '</div>' : '') +
+    '<button class="btn" data-act="addPay">' + IC.plus + 'Add payment</button>';
+}
+function viewFinances() {
+  const t = today();
+  const list = db.bookings.filter((b) => (ui.period === 'This month' ? b.date.slice(0, 7) === t.slice(0, 7) : ui.period === 'This year' ? b.date.slice(0, 4) === t.slice(0, 4) : true)).sort((a, b) => b.date.localeCompare(a.date));
+  const by = {};
+  list.forEach((b) => tickLines(b).concat(fuelLines(b)).forEach((x) => { by[x.name] = (by[x.name] || 0) + x.amount; }));
+  let cats = Object.keys(by).map((k) => ({ name: k, amount: by[k] })).sort((a, b) => b.amount - a.amount);
+  if (cats.length > 4) cats = cats.slice(0, 3).concat([{ name: 'Other', amount: sum(cats.slice(3), (c) => c.amount) }]);
+  const total = sum(cats, (c) => c.amount), cols = ['#14181F', '#2F4BD8', '#8FA0F0', '#C9CED8'];
+  return '<h1>Finances</h1><div class="seg">' + ['This month', 'This year', 'All time'].map((p) => '<button data-act="period" data-v="' + p + '" class="' + (ui.period === p ? 'on' : '') + '">' + p + '</button>').join('') + '</div>' +
+    '<div class="dark"><div class="col"><div class="lbl" style="font-size:13px">Profit (agreed − spent) · ' + list.length + ' event' + (list.length === 1 ? '' : 's') + '</div><div class="big">' + inr(sum(list, profit)) + '</div></div>' +
+    '<div class="grid2"><div class="col"><div class="lbl">Booked (agreed)</div><div class="val">' + inr(sum(list, (b) => b.agreed)) + '</div></div><div class="col"><div class="lbl">Received</div><div class="val">' + inr(sum(list, received)) + '</div></div><div class="col"><div class="lbl">Still due</div><div class="val" style="color:#FFB866">' + inr(sum(list, (b) => Math.max(0, due(b)))) + '</div></div><div class="col"><div class="lbl">Spent</div><div class="val">' + inr(sum(list, spent)) + '</div></div></div></div>' +
+    (total > 0 ? '<div class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="t" style="font-weight:600">Where the money went</div><div class="stack" role="img" aria-label="' + esc(cats.map((c) => c.name + ' ' + Math.round((c.amount / total) * 100) + ' percent').join(', ')) + '">' + cats.map((c, i) => '<div style="width:' + (c.amount / total) * 100 + '%;background:' + cols[i] + '"></div>').join('') + '</div><div class="legend">' + cats.map((c, i) => '<div><i style="background:' + cols[i] + '"></i><span>' + esc(c.name) + ' ' + inr(c.amount) + '</span></div>').join('') + '</div></div>' : '') +
+    '<h2>By event</h2><div class="card">' + (list.length ? list.map((b) => '<a class="row" style="color:var(--ink)" href="#/event/' + b.id + '/expenses"><div class="col"><div class="t">' + esc(b.name) + '</div><div class="mut">' + inr(b.agreed) + ' agreed · ' + inr(spent(b)) + ' spent</div></div><div class="amt">' + inr(profit(b)) + '</div></a>').join('') : '<div class="empty">No events in this period.</div>') + '</div>';
+}
+function viewSettings() {
+  return '<div class="between" style="justify-content:flex-start;gap:4px;margin-left:-10px"><button class="icon" data-act="back" aria-label="Back">' + IC.back + '</button><h1 style="font-size:22px">Settings</h1></div>' +
+    '<label class="f">Hall name<input type="text" data-in="hall" value="' + esc(db.hallName) + '" placeholder="Shown on the home screen"></label>' +
+    '<h2>Offered to customers</h2><div class="card" style="padding-right:6px">' + (db.offered.map((s) => '<div class="row" style="min-height:52px;padding:4px 0"><div class="t">' + esc(s.name) + '</div><div class="between" style="gap:2px"><select aria-label="How ' + esc(s.name) + ' is counted" data-ch="kind" data-id="' + s.id + '" style="width:112px;height:40px;font-size:14px;padding:0 10px">' + Object.keys(KINDS).map((k) => '<option value="' + k + '"' + (s.kind === k ? ' selected' : '') + '>' + KINDS[k] + '</option>').join('') + '</select><button class="icon mut" data-act="delOffered" data-id="' + s.id + '" aria-label="Remove ' + esc(s.name) + '">' + IC.x + '</button></div></div>').join('') || '<div class="empty">No services yet.</div>') + '</div>' +
+    '<form data-form="addOffered" style="display:flex;gap:8px"><input type="text" name="name" aria-label="New service for customers" placeholder="New service, e.g. DJ" required><button class="btn sm" type="submit">Add</button></form>' +
+    '<h2>Things I spend on</h2><div class="pills">' + db.costs.map((c) => '<button class="chip" data-act="delCost" data-id="' + c.id + '" aria-label="Remove ' + esc(c.name) + '">' + esc(c.name) + '<span style="color:var(--mut);display:flex">' + IC.x + '</span></button>').join('') + '</div>' +
+    '<form data-form="addCost" style="display:flex;gap:8px"><input type="text" name="name" aria-label="New thing I spend on" placeholder="New cost, e.g. Tent" required><button class="btn sm" type="submit">Add</button></form>' +
+    '<div class="mut">Removing an item only hides it from new entries. Events that already used it keep their records.</div>' +
+    '<h2>Backup</h2><div class="mut">Everything is stored only on this phone. Save a backup file regularly' + (db.lastBackup ? ' · last backup ' + fmt(db.lastBackup, { day: 'numeric', month: 'short', year: 'numeric' }) : ' · no backup yet') + '.</div>' +
+    '<button class="btn" data-act="export">Save backup file</button><label class="btn ghost" style="cursor:pointer">Restore from backup<input type="file" accept="application/json,.json" data-ch="import" style="position:absolute;opacity:0;width:1px;height:1px"></label>';
+}
+
+/* router */
+function route() { return (location.hash.replace(/^#\/?/, '') || 'home').split('/'); }
+function current() { const r = route(); return r[0] === 'event' || r[0] === 'edit' ? find(r[1]) : null; }
+function render() {
+  const r = route(); let html, tab = r[0];
+  if (r[0] === 'bookings') html = viewBookings();
+  else if (r[0] === 'new') { html = viewForm(null); tab = 'bookings'; }
+  else if (r[0] === 'edit' && find(r[1])) { html = viewForm(find(r[1])); tab = 'bookings'; }
+  else if (r[0] === 'event' && find(r[1])) { html = viewEvent(find(r[1]), r[2] || 'payments'); tab = 'bookings'; }
+  else if (r[0] === 'finances') html = viewFinances();
+  else if (r[0] === 'settings') { html = viewSettings(); tab = 'home'; }
+  else { html = viewHome(); tab = 'home'; }
+  app.innerHTML = html;
+  document.querySelectorAll('#tabs a').forEach((a) => { const on = a.dataset.tab === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+function refreshSums(b) {
+  const p = document.getElementById('sum-profit'), s = document.getElementById('sum-spent');
+  if (p) p.textContent = inr(profit(b)); if (s) s.textContent = inr(spent(b));
+}
+function setFac(b, id, patch) {
+  const s = db.offered.find((x) => x.id === id) || b.facilities[id]; if (!s) return;
+  const cur = b.facilities[id] || { name: s.name, kind: s.kind, value: s.kind === 'yesno' ? false : 0, rate: s.rate || 0 };
+  b.facilities[id] = Object.assign(cur, { name: s.name, kind: s.kind }, patch); save();
+}
+function setExp(b, id, patch) {
+  const c = db.costs.find((x) => x.id === id) || b.expenses[id]; if (!c) return;
+  b.expenses[id] = Object.assign(b.expenses[id] || { name: c.name, on: false, amount: '' }, { name: c.name }, patch); save();
+}
+function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+
+const actions = {
+  filter(el) { ui.filter = el.dataset.v; render(); },
+  period(el) { ui.period = el.dataset.v; render(); },
+  back() { if (history.length > 1) history.back(); else location.hash = '#/home'; },
+  step(el) { const b = current(); if (!b) return; const row = facRows(b).find((r) => r.id === el.dataset.id); setFac(b, el.dataset.id, { value: Math.max(0, num(row && row.value) + Number(el.dataset.d)) }); render(); },
+  addPay() {
+    dlg.innerHTML = '<form data-form="pay"><h2 style="margin:0">Add payment</h2><label class="f">Amount received (₹)<input type="number" inputmode="decimal" min="0" step="any" name="amount" required placeholder="0"></label><label class="f">Date<input type="date" name="date" required value="' + today() + '"></label><div style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--mut)">Paid by' + radios('mode', MODES, MODES[0]) + '</div><label class="f">Note<input type="text" name="note" placeholder="e.g. 2nd instalment"></label><button class="btn" type="submit">Save payment</button><button class="btn ghost" type="button" data-act="closeDlg">Cancel</button></form>';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  },
+  closeDlg,
+  delPay(el) { const b = current(); if (b && confirm('Delete this payment?')) { b.payments = b.payments.filter((p) => p.id !== el.dataset.id); save(); render(); } },
+  delBooking(el) { if (confirm('Delete this booking with all its payments and expenses?')) { db.bookings = db.bookings.filter((b) => b.id !== el.dataset.id); save(); location.hash = '#/bookings'; } },
+  delOffered(el) { db.offered = db.offered.filter((s) => s.id !== el.dataset.id); save(); render(); },
+  delCost(el) { db.costs = db.costs.filter((c) => c.id !== el.dataset.id); save(); render(); },
+  async export() {
+    const name = 'hall-backup-' + today() + '.json';
+    const file = new File([JSON.stringify(db, null, 1)], name, { type: 'application/json' });
+    const done = () => { db.lastBackup = today(); save(); render(); };
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: name }); done(); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); done();
+  }
+};
+const forms = {
+  booking(fd, form) {
+    const d = { name: fd.get('name').trim(), phone: fd.get('phone').trim(), type: fd.get('type') || TYPES[0], date: fd.get('date'), guests: fd.get('guests'), agreed: num(fd.get('agreed')), notes: fd.get('notes').trim() };
+    if (!d.name || !d.date) return;
+    let b = find(form.dataset.id);
+    if (b) Object.assign(b, d);
+    else { b = Object.assign({ id: uid(), payments: [], facilities: {}, expenses: {} }, d); if (num(fd.get('advance')) > 0) b.payments.push({ id: uid(), date: today(), amount: num(fd.get('advance')), mode: fd.get('mode') || MODES[0], note: 'Advance' }); db.bookings.push(b); }
+    save(); location.hash = '#/event/' + b.id + '/payments';
+  },
+  pay(fd) { const b = current(); if (!b || num(fd.get('amount')) <= 0) return; b.payments.push({ id: uid(), date: fd.get('date') || today(), amount: num(fd.get('amount')), mode: fd.get('mode') || MODES[0], note: fd.get('note').trim() }); save(); closeDlg(); render(); },
+  addOffered(fd) { const n = fd.get('name').trim(); if (n) { db.offered.push({ id: uid(), name: n, kind: 'units' }); save(); render(); } },
+  addCost(fd) { const n = fd.get('name').trim(); if (n) { db.costs.push({ id: uid(), name: n }); save(); render(); } }
+};
+document.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (el && actions[el.dataset.act]) actions[el.dataset.act](el); });
+document.addEventListener('submit', (e) => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); forms[f.dataset.form](new FormData(f), f); });
+document.addEventListener('input', (e) => {
+  const el = e.target, k = el.dataset && el.dataset.in; if (!k) return;
+  if (k === 'search') { ui.q = el.value; document.getElementById('blist').innerHTML = bookingList(); return; }
+  if (k === 'hall') { db.hallName = el.value.trim(); save(); return; }
+  const b = current(); if (!b) return;
+  if (k === 'exp') { setExp(b, el.dataset.id, { amount: el.value }); refreshSums(b); }
+  if (k === 'fac' || k === 'rate') {
+    setFac(b, el.dataset.id, k === 'fac' ? { value: num(el.value) } : { rate: num(el.value) });
+    if (k === 'rate') { const s = db.offered.find((x) => x.id === el.dataset.id); if (s) { s.rate = num(el.value); save(); } }
+    const f = b.facilities[el.dataset.id], out = document.getElementById('fuel-' + el.dataset.id);
+    if (out) out.textContent = inr(num(f.value) * num(f.rate)) + ' added to expenses';
+  }
+});
+document.addEventListener('change', (e) => {
+  const el = e.target, k = el.dataset && el.dataset.ch; if (!k) return;
+  if (k === 'kind') { const s = db.offered.find((x) => x.id === el.dataset.id); if (s) { s.kind = el.value; save(); } return; }
+  if (k === 'import') {
+    const file = el.files && el.files[0]; if (!file) return;
+    const rd = new FileReader();
+    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!valid(d)) throw 0; if (confirm('Replace everything on this phone with this backup (' + d.bookings.length + ' bookings)?')) { db = d; save(); render(); } } catch (err) { alert('That file is not a Hall Manager backup.'); } };
+    rd.readAsText(file); return;
+  }
+  const b = current(); if (!b) return;
+  if (k === 'facToggle') { setFac(b, el.dataset.id, { value: el.checked }); render(); }
+  if (k === 'expToggle') { setExp(b, el.dataset.id, { on: el.checked }); render(); if (el.checked) { const i = document.querySelector('[data-in="exp"][data-id="' + el.dataset.id + '"]'); if (i) i.focus(); } }
+});
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+render();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
